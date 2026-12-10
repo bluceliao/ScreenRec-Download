@@ -4,7 +4,7 @@
 
 ## 下載
 
-到 **[Releases](../../releases/latest)** 下載 `ScreenRec-v1.0.0-win-x64.zip`（約 39 MB）。
+到 **[Releases](../../releases/latest)** 下載 `ScreenRec-v1.0.0-win-x64.zip`（約 40 MB）。
 
 1. 把壓縮檔解壓縮到你想放的地方，例如 `D:\ScreenRec`。不要放在 `C:\Program Files`，因為設定檔會存在程式旁邊。
 2. 雙擊 `ScreenRec\ScreenRec.exe` 開啟。壓縮檔已經內含錄影引擎 `ffmpeg.exe`，不用另外安裝任何東西。`ScreenRec.exe` 和 `ffmpeg.exe` 要放在同一個資料夾。
@@ -27,7 +27,7 @@
 ### 系統列圖示
 
 - 左鍵**單擊**：切換啟用／停用。停用時圖示變灰，桌面不顯示範圍框，快速鍵會讓給其他程式使用。錄影中不能切換。
-- 左鍵**雙擊**：打開介面。
+- 左鍵**雙擊**：打開介面。如果原本是停用，會同時恢復啟用。
 - 右鍵：開啟介面、拉框、開始／結束錄影、打開輸出資料夾、結束程式。
 - 錄影中圖示會變成紅點。
 - 介面按「縮小」會收回系統列；按「關閉 (X)」或右鍵選單的「結束程式」才會真的結束程式。
@@ -50,7 +50,7 @@
 程式是常駐在右下角系統列，不會跳出視窗。到系統列（或「^」裡）找 ScreenRec 圖示，左鍵雙擊打開介面。再執行一次 `ScreenRec.exe` 也會直接打開已經在執行的那一個。
 
 **快速鍵沒反應？**
-先確認系統列圖示不是灰色（灰色是停用，單擊一下就會啟用）。如果快速鍵被其他程式佔用（例如 NVIDIA 覆蓋層），狀態列和啟動通知會提示，請在介面上改用別組。
+先確認系統列圖示不是灰色（灰色是停用，單擊或雙擊一下就會恢復啟用）。如果快速鍵被其他程式佔用（例如 NVIDIA 覆蓋層），狀態列和啟動通知會提示，請在介面上改用別組。
 
 **瀏覽器裡的 `Alt + D` 不能跳到網址列了？**
 ScreenRec 執行時，`Alt + D` 會被拿來拉框。不習慣的話可以在介面上改成別的快速鍵，或在系統列單擊圖示暫時停用。
@@ -82,4 +82,4 @@ ScreenRec 執行時，`Alt + D` 會被拿來拉框。不習慣的話可以在介
 
 壓縮檔內附的 `ffmpeg.exe` 是 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 編譯的 FFmpeg 9.0.2 essentials 版，未經修改，以 **GNU GPL v3** 授權，不屬於 ScreenRec。授權全文（`ffmpeg-LICENSE-GPLv3.txt`）、版本、編譯設定與原始碼位置（`ffmpeg-說明.txt`）都在壓縮檔裡。FFmpeg 原始碼：<https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz>
 
-SHA-256（`ScreenRec-v1.0.0-win-x64.zip`）：`f87564ab00cf1337af9fb0716b3cae3e6ab85b7670e8794ac84d10ec42bc7e39`
+SHA-256（`ScreenRec-v1.0.0-win-x64.zip`）：`69b24222551eb23887b4ed04f44f4d64e052dd59f09696485b53d32d2312f845`
