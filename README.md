@@ -1,10 +1,10 @@
 # ScreenRec 桌面錄影（Windows 版）
 
-在桌面拉框選一塊範圍，錄成 MP4 的小工具；錄好的影片可以剪出需要的段落，另存成影片、GIF 或 PNG 圖。可以同時錄電腦聲音和麥克風，啟動後常駐在右下角系統列，用快速鍵就能開始、結束錄影。有 NVIDIA 顯示卡的電腦，還可以另外安裝**即時翻譯字幕**，把英文、日文即時翻成繁體中文。
+在桌面拉框選一塊範圍，錄成 MP4 的小工具；錄好的影片可以剪出需要的段落，另存成影片、GIF 或 PNG 圖。可以同時錄電腦聲音和麥克風，啟動後常駐在右下角系統列，用快速鍵就能開始、結束錄影。還可以另外安裝**即時翻譯字幕**，把英文、日文即時翻成繁體中文。
 
 ## 下載
 
-到 **[Releases](../../releases/latest)** 下載 `ScreenRec-v1.5.0-win-x64.zip`（約 37 MB）。
+到 **[Releases](../../releases/latest)** 下載 `ScreenRec-v1.6.0-win-x64.zip`（約 37 MB）。
 
 1. 把壓縮檔解壓縮到你想放的地方，例如 `D:\ScreenRec`。不要放在 `C:\Program Files`，因為設定檔會存在程式旁邊。
 2. 雙擊 `ScreenRec\ScreenRec.exe` 開啟。壓縮檔已經內含錄影引擎 `ffmpeg.exe`，不用另外安裝任何東西。`ScreenRec.exe` 和 `ffmpeg.exe` 要放在同一個資料夾。
@@ -70,27 +70,37 @@
 
 把電腦播放的聲音（線上會議、影片）或麥克風的**英文、日文即時翻成繁體中文字幕**，中文則直接顯示。沒有安裝時，介面不會出現這個功能，錄影和剪輯照常使用。
 
-### 電腦需求
+### 兩種版本
 
-| | 需求 |
-|---|---|
-| 顯示卡 | **NVIDIA**，建議 RTX 系列、記憶體 8 GB 以上（實測用 RTX 4060 8 GB）。6 GB 會用較小的翻譯模型；4 GB 只能搭配 Gemini（線上） |
-| 顯示卡驅動程式 | 551.61 以上 |
-| 硬碟空間 | 大約 15 GB |
-| 網路 | 安裝時要下載大約 10 GB，之後不用網路（選 Gemini 時除外） |
+安裝程式會看電腦的顯示卡自動選擇：
+
+| | 本機版 | Gemini 線上版 |
+|---|---|---|
+| 適合 | 有 NVIDIA 顯示卡的電腦 | 沒有 NVIDIA 顯示卡的電腦 |
+| 辨識和翻譯 | 在自己的電腦上做，聲音不會上傳 | 由 Google Gemini 做，**每句話的聲音會送到 Google** |
+| 顯示卡 | NVIDIA，建議 RTX 系列、記憶體 8 GB 以上（實測用 RTX 4060 8 GB）。6 GB 會用較小的翻譯模型；4 GB 只在本機辨識，翻譯用 Gemini。驅動程式 551.61 以上 | 不需要 |
+| 安裝時下載 | 約 10 GB | 約 100 MB |
+| 硬碟空間 | 約 15 GB | 約 300 MB |
+| 使用時 | 不用網路 | 需要網路和自己的 [Gemini API 金鑰](https://aistudio.google.com/apikey)，費用依 Google 的價格計算 |
+| 講話途中 | 會先顯示原文草稿 | 整句講完才顯示字幕 |
+
+實測 3 分鐘的英文會議，從講完到出現中文，兩種大約都是 3～4 秒；線上版在 Google 忙碌時會慢到 7 秒以上。
 
 ### 安裝
 
 1. 先把壓縮檔**完整解壓縮**，再雙擊資料夾裡的「**安裝即時翻譯.bat**」。如果 Windows 跳出警告，按「其他資訊」→「仍要執行」。
-2. 等它下載完並測試載入，顯示「安裝完成！」為止。時間看網路速度；中途斷線或關掉視窗，再執行一次就會接著做。
-3. 在系統列右鍵選「結束程式」，再重新開啟 ScreenRec，介面下方會出現「**⑤ 即時翻譯字幕**」。
+2. 沒有合適的 NVIDIA 顯示卡時，會詢問要不要安裝 Gemini 線上版，按 Enter 繼續。
+3. 等它下載完並測試載入，顯示「安裝完成！」為止。時間看網路速度；中途斷線或關掉視窗，再執行一次就會接著做。
+4. 在系統列右鍵選「結束程式」，再重新開啟 ScreenRec，介面下方會出現「**⑤ 即時翻譯字幕**」。
+
+線上版第一次按「開始翻譯」時，會請你貼上 Gemini API 金鑰；金鑰會加密存在自己的電腦。有 NVIDIA 顯示卡、但只想裝線上版的話，在命令提示字元執行 `安裝即時翻譯.bat gemini`。
 
 所有檔案都裝在 `ScreenRec\translate` 裡，不會動到電腦上其他的 Python 或設定。不想用了，結束程式後刪掉 `translate` 資料夾即可。
 
 ### 使用
 
 - 在「② ③ 錄影」勾選音源：「**錄電腦聲音**」翻譯喇叭的聲音，「**錄麥克風**」翻譯麥克風的聲音，兩個都勾就兩個都翻譯。不用錄影也能翻譯。
-- 按「**開始翻譯**」或 `Ctrl + Shift + F11`，第一次大約 10 秒載入，字幕視窗顯示「正在聽…」就可以開始。
+- 按「**開始翻譯**」或 `Ctrl + Shift + F11`，本機版大約 10 秒載入，字幕視窗顯示「正在聽…」就可以開始。
 - 字幕視窗可以拖曳、拉邊緣改大小；右鍵可以調整字的大小、顯示或隱藏原文。
 - **分辨說話的人**：依聲音在每句前面標 A、B、C…。很少開口的人、搶話或很短的句子容易標錯，或標成「？」。
 - **詞彙表**：加入人名、產品名、術語，辨識和翻譯會比較準。
@@ -98,11 +108,12 @@
 
 ### 隱私
 
-預設的語音辨識和翻譯都在自己的電腦上跑，聲音不會上傳。只有把翻譯模型改選「**Gemini（線上）**」並輸入自己的 API 金鑰時，每句話的聲音和文字才會送到 Google。
+- **本機版**：語音辨識和翻譯都在自己的電腦上跑，聲音不會上傳。
+- **Gemini 線上版**，或在本機版把翻譯模型改選 Gemini 時：每句話的聲音會送到 Google。使用免費額度時，Google 可能拿資料改進產品，機密會議請用本機版或付費帳號。
 
 ### 安裝程式會下載什麼
 
-都從官方來源下載並固定版本，壓縮檔裡沒有附這些檔案，各自依原本的授權使用：Python 3.12 與相關套件、NVIDIA CUDA 執行檔（NVIDIA EULA）、[llama.cpp](https://github.com/ggml-org/llama.cpp)（MIT）、[Whisper large-v3-turbo](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo)（MIT）、[Qwen3](https://huggingface.co/Qwen/Qwen3-8B-GGUF)（Apache-2.0）、[3D-Speaker CAM++](https://github.com/modelscope/3D-Speaker)（Apache-2.0）。
+都從官方來源下載並固定版本，壓縮檔裡沒有附這些檔案，各自依原本的授權使用（線上版只下載 Python、相關套件和 3D-Speaker）：Python 3.12 與相關套件、NVIDIA CUDA 執行檔（NVIDIA EULA）、[llama.cpp](https://github.com/ggml-org/llama.cpp)（MIT）、[Whisper large-v3-turbo](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo)（MIT）、[Qwen3](https://huggingface.co/Qwen/Qwen3-8B-GGUF)（Apache-2.0）、[3D-Speaker CAM++](https://github.com/modelscope/3D-Speaker)（Apache-2.0）。
 
 ## 常見問題
 
@@ -154,4 +165,4 @@ ScreenRec 執行時，`Alt + D` 會被拿來拉框。不習慣的話可以在介
 
 壓縮檔內附的 `ffmpeg.exe` 是 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 編譯的 FFmpeg 9.0.2 essentials 版，未經修改，以 **GNU GPL v3** 授權，不屬於 ScreenRec。授權全文（`ffmpeg-LICENSE-GPLv3.txt`）、版本、編譯設定與原始碼位置（`ffmpeg-說明.txt`）都在壓縮檔裡。FFmpeg 原始碼：<https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz>
 
-SHA-256（`ScreenRec-v1.5.0-win-x64.zip`）：`66956ec19375a1c27a08ece40b5177070fb450be08f865e9d853a6b943a19aff`
+SHA-256（`ScreenRec-v1.6.0-win-x64.zip`）：`acc0ed96a5e69b8777aa80e6d3e8d8db8ce574850a445a9571d0ade14bd92398`
